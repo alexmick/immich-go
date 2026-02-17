@@ -6,7 +6,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pelletier/go-toml/v2"
 	"github.com/spf13/pflag"
 )
 
@@ -78,20 +77,6 @@ func (f OnErrorsFlag) MarshalYAML() (interface{}, error) {
 func (f *OnErrorsFlag) UnmarshalYAML(unmarshal func(interface{}) error) error {
 	var value string
 	if err := unmarshal(&value); err != nil {
-		return err
-	}
-	return f.Set(value)
-}
-
-// MarshalTOML implements the toml.Marshaler interface.
-func (f OnErrorsFlag) MarshalTOML() ([]byte, error) {
-	return toml.Marshal(f.String())
-}
-
-// UnmarshalTOML implements the toml.Unmarshaler interface.
-func (f *OnErrorsFlag) UnmarshalTOML(data []byte) error {
-	var value string
-	if err := toml.Unmarshal(data, &value); err != nil {
 		return err
 	}
 	return f.Set(value)
